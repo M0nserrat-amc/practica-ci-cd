@@ -1,0 +1,27 @@
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0.1"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_image" "mi_api" {
+  name = "mi_api_automatizada:latest"
+  build {
+    context = "."
+  }
+}
+
+resource "docker_container" "api_contenedor" {
+  image = docker_image.mi_api.image_id
+  name  = "servidor_api_produccion"
+
+  ports {
+    internal = 5000
+    external = 8080
+  }
+}
